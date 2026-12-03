@@ -1,0 +1,13 @@
+[package]
+name = "ether-dream"
+description = "Sans-IO, no_std implementation of the Ether Dream DAC wire protocol"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+
+[lints]
+workspace = true

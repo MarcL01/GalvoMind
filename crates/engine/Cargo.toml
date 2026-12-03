@@ -1,0 +1,22 @@
+[package]
+name = "engine"
+description = "Laser engine: render loop, per-DAC streamers, discovery. Same code on device and desktop."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+laser-core.workspace = true
+show-model = { workspace = true, default-features = false }
+show-engine.workspace = true
+audio-ai.workspace = true
+dac.workspace = true
+log.workspace = true
+
+[dev-dependencies]
+dac = { workspace = true, features = ["sim"] }
+
+[lints]
+workspace = true

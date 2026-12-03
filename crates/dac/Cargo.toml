@@ -1,0 +1,26 @@
+[package]
+name = "dac"
+description = "DAC abstraction, discovery and network drivers (Ether Dream; IDN planned)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+# std-only: runs on desktop and on ESP-IDF (which provides std + BSD sockets).
+[dependencies]
+ether-dream.workspace = true
+laser-core.workspace = true
+log.workspace = true
+thiserror = { workspace = true, features = ["std"] }
+
+[features]
+default = []
+# In-process fake Ether Dream for tests, the simulator and `tools/fake-dac`.
+sim = []
+
+[dev-dependencies]
+dac = { path = ".", features = ["sim"] }
+
+[lints]
+workspace = true

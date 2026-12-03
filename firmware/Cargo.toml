@@ -1,0 +1,58 @@
+# ESP32-P4 firmware. Separate workspace: nightly + build-std + ESP-IDF.
+# Build: see firmware/README.md (`cargo build --release` from this folder).
+[package]
+name = "firmware"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+license = "MIT OR Apache-2.0"
+publish = false
+
+[workspace]
+
+[[bin]]
+name = "firmware"
+harness = false # no test harness on the target
+
+[profile.release]
+opt-level = "s"
+lto = "fat"
+codegen-units = 1
+debug = true # symbols stay on the host; helps espflash decode backtraces
+
+[profile.dev]
+opt-level = "z" # debug builds are huge otherwise
+
+[dependencies]
+log = "0.4"
+anyhow = "1"
+esp-idf-svc = "0.54"
+
+laser-core = { path = "../crates/laser-core" }
+ether-dream = { path = "../crates/ether-dream" }
+dac = { path = "../crates/dac" }
+show-model = { path = "../crates/show-model", default-features = false }
+show-engine = { path = "../crates/show-engine" }
+api-types = { path = "../crates/api-types" }
+engine = { path = "../crates/engine" }
+audio-ai = { path = "../crates/audio-ai" }
+ui-device = { path = "../crates/ui-device" }
+slint = { version = "1.19", default-features = false, features = ["std", "compat-1-2", "renderer-software"] }
+
+[build-dependencies]
+embuild = "0.33"
+
+[package.metadata.esp-idf-sys]
+esp_idf_sdkconfig_defaults = ["sdkconfig.defaults"]
+
+# Wi-Fi on the P4 comes from the on-board ESP32-C6 over SDIO. esp_wifi_remote
+# exposes the normal esp_wifi API (so esp-idf-svc's EspWifi works) and
+# esp_hosted is the transport. The C6 must run the matching esp_hosted slave
+# firmware; see docs/hardware.md.
+# TODO(phase-0): pin exact versions after the first successful build and
+# commit dependencies.lock.
+[[package.metadata.esp-idf-sys.extra_components]]
+remote_component = { name = "espressif/esp_wifi_remote", version = "*" }
+
+[[package.metadata.esp-idf-sys.extra_components]]
+remote_component = { name = "espressif/esp_hosted", version = "*" }

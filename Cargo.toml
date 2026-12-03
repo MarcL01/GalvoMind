@@ -1,0 +1,90 @@
+# Host + WebAssembly workspace.
+#
+# Everything that runs on a desktop or in the browser lives here, plus the
+# platform-independent crates that the ESP32-P4 firmware also uses.
+# The firmware itself is a *separate* workspace in `firmware/` because it needs
+# a nightly toolchain, `build-std` and the ESP-IDF build system.
+[workspace]
+resolver = "3"
+members = [
+    "crates/laser-core",
+    "crates/ether-dream",
+    "crates/dac",
+    "crates/ilda",
+    "crates/show-model",
+    "crates/show-engine",
+    "crates/engine",
+    "crates/api-types",
+    "crates/audio-ai",
+    "crates/ui-device",
+    "tools/fake-dac",
+    "tools/simulator",
+    "tools/laser-mcp",
+    "web",
+]
+# `web` only makes sense for wasm32; plain `cargo build`/`cargo test` skip it.
+default-members = [
+    "crates/laser-core",
+    "crates/ether-dream",
+    "crates/dac",
+    "crates/ilda",
+    "crates/show-model",
+    "crates/show-engine",
+    "crates/engine",
+    "crates/api-types",
+    "crates/audio-ai",
+    "crates/ui-device",
+    "tools/fake-dac",
+    "tools/simulator",
+    "tools/laser-mcp",
+]
+exclude = ["firmware"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+license = "MIT OR Apache-2.0"
+publish = false
+
+[workspace.dependencies]
+# Internal crates
+laser-core = { path = "crates/laser-core" }
+ether-dream = { path = "crates/ether-dream" }
+dac = { path = "crates/dac" }
+show-model = { path = "crates/show-model" }
+show-engine = { path = "crates/show-engine" }
+engine = { path = "crates/engine" }
+api-types = { path = "crates/api-types" }
+audio-ai = { path = "crates/audio-ai" }
+ui-device = { path = "crates/ui-device" }
+
+# External crates (keep no_std-friendly defaults off where it matters)
+serde = { version = "1.0", default-features = false, features = ["derive", "alloc"] }
+serde_json = "1.0"
+schemars = "1.2"
+thiserror = { version = "2.0", default-features = false }
+log = "0.4"
+libm = "0.2"
+slint = { version = "1.19", default-features = false }
+slint-build = "1.19"
+
+[workspace.lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+missing_debug_implementations = "warn"
+
+[workspace.lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+module_name_repetitions = "allow"
+must_use_candidate = "allow"
+cast_possible_truncation = "allow"
+cast_precision_loss = "allow"
+cast_sign_loss = "allow"
+cast_possible_wrap = "allow"
+many_single_char_names = "allow"
+too_many_lines = "allow"
+missing_panics_doc = "allow"
+doc_markdown = "allow"
+
+[profile.release]
+lto = "thin"

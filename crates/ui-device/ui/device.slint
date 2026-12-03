@@ -1,0 +1,159 @@
+// 2" capacitive touch LCD, 240x320 portrait.
+// Keep this UI simple and glanceable: start/stop, preset, brightness, blackout.
+// Everything advanced lives in the web suite.
+
+component Btn inherits Rectangle {
+    in property <string> text;
+    in property <color> bg: #2a2f3a;
+    in property <color> fg: white;
+    in property <length> font-size: 16px;
+    callback clicked;
+    border-radius: 8px;
+    background: touch.pressed ? bg.darker(30%) : bg;
+    Text {
+        text: root.text;
+        color: root.fg;
+        font-size: root.font-size;
+        font-weight: 700;
+    }
+    touch := TouchArea {
+        clicked => { root.clicked(); }
+    }
+}
+
+component Slider inherits Rectangle {
+    in-out property <float> value;
+    callback changed(float);
+    height: 28px;
+    border-radius: 6px;
+    background: #161a22;
+    Rectangle {
+        x: 0;
+        width: parent.width * root.value;
+        height: parent.height;
+        border-radius: 6px;
+        background: #3b82f6;
+    }
+    touch := TouchArea {
+        pointer-event(e) => {
+            if (e.kind == PointerEventKind.down || (e.kind == PointerEventKind.move && self.pressed)) {
+                root.value = max(0, min(1, self.mouse-x / root.width));
+                root.changed(root.value);
+            }
+        }
+    }
+}
+
+export component DeviceUi inherits Window {
+    width: 240px;
+    height: 320px;
+    background: #0b0d12;
+
+    in property <bool> playing;
+    in property <string> preset-name: "-";
+    in property <int> dac-online;
+    in property <int> dac-total;
+    in property <bool> wifi-ok;
+    in property <string> ip-address;
+    in property <float> audio-level;
+    in property <bool> locked;
+    in-out property <float> brightness: 0.8;
+
+    callback toggle-play();
+    callback blackout();
+    callback next-preset();
+    callback prev-preset();
+    callback brightness-changed(float);
+
+    VerticalLayout {
+        padding: 8px;
+        spacing: 8px;
+
+        HorizontalLayout {
+            height: 18px;
+            Text {
+                text: root.wifi-ok ? root.ip-address : "WiFi off";
+                color: #9aa4b2;
+                font-size: 11px;
+                vertical-alignment: center;
+            }
+            Rectangle { }
+            Text {
+                text: "DAC " + root.dac-online + "/" + root.dac-total;
+                color: root.dac-online > 0 ? #4ade80 : #f87171;
+                font-size: 11px;
+                vertical-alignment: center;
+            }
+        }
+
+        HorizontalLayout {
+            height: 52px;
+            spacing: 6px;
+            Btn {
+                width: 44px;
+                text: "<";
+                font-size: 22px;
+                clicked => { root.prev-preset(); }
+            }
+            Rectangle {
+                background: #161a22;
+                border-radius: 8px;
+                Text {
+                    width: parent.width - 8px;
+                    text: root.preset-name;
+                    color: white;
+                    font-size: 15px;
+                    horizontal-alignment: center;
+                    overflow: elide;
+                }
+            }
+            Btn {
+                width: 44px;
+                text: ">";
+                font-size: 22px;
+                clicked => { root.next-preset(); }
+            }
+        }
+
+        Btn {
+            height: 92px;
+            text: root.playing ? "STOP" : "START";
+            font-size: 28px;
+            bg: root.playing ? #b91c1c : #15803d;
+            clicked => { root.toggle-play(); }
+        }
+
+        Text {
+            text: "Brightness " + round(root.brightness * 100) + "%";
+            color: #9aa4b2;
+            font-size: 12px;
+        }
+        Slider {
+            value <=> root.brightness;
+            changed(v) => { root.brightness-changed(v); }
+        }
+
+        // Audio input level meter.
+        Rectangle {
+            height: 8px;
+            border-radius: 4px;
+            background: #161a22;
+            Rectangle {
+                x: 0;
+                width: parent.width * max(0, min(1, root.audio-level));
+                border-radius: 4px;
+                background: #a855f7;
+            }
+        }
+
+        Rectangle { }
+
+        Btn {
+            height: 44px;
+            text: "BLACKOUT";
+            bg: #1f1300;
+            fg: #fbbf24;
+            clicked => { root.blackout(); }
+        }
+    }
+}

@@ -1,0 +1,17 @@
+[package]
+name = "api-types"
+description = "Device <-> browser API types, auth handshake and display-mirror wire format"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde = { workspace = true, features = ["std"] }
+
+[dev-dependencies]
+serde_json.workspace = true
+
+[lints]
+workspace = true

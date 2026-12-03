@@ -1,0 +1,37 @@
+# Waveshare ESP32-P4-WIFI6-DEV-KIT (ESP32-P4NRW32X: 32 MB in-package PSRAM, 16 MB flash)
+# Values marked VERIFY need confirming against menuconfig on the first build.
+
+# --- Flash / partitions
+CONFIG_ESPTOOLPY_FLASHSIZE_16MB=y
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
+
+# --- PSRAM: frame buffers, show data and web assets cache live here
+CONFIG_SPIRAM=y
+CONFIG_SPIRAM_USE_MALLOC=y
+
+# --- FreeRTOS / tasks
+CONFIG_FREERTOS_HZ=1000
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=32768
+CONFIG_PTHREAD_TASK_STACK_SIZE_DEFAULT=8192
+CONFIG_ESP_TASK_WDT_TIMEOUT_S=10
+
+# --- lwIP. One tcpip thread serves both Ethernet (laser LAN) and Wi-Fi
+# (control LAN). Pin it to core 1 next to the DAC streamers; revisit after
+# profiling in phase 1 (docs/architecture.md#core-allocation).
+CONFIG_LWIP_TCPIP_TASK_AFFINITY_CPU1=y
+CONFIG_LWIP_MAX_SOCKETS=16
+
+# --- Ethernet: internal EMAC + RMII PHY (laser network)
+CONFIG_ETH_USE_ESP32_EMAC=y
+
+# --- HTTP server with WebSockets (web suite + display mirror)
+CONFIG_HTTPD_WS_SUPPORT=y
+CONFIG_HTTPD_MAX_REQ_HDR_LEN=1024
+
+# --- Wi-Fi via ESP32-C6 (esp_hosted over SDIO) -- VERIFY option names
+# CONFIG_ESP_HOSTED_SDIO_HOST_INTERFACE=y
+# CONFIG_ESP_WIFI_REMOTE_LIBRARY_HOSTED=y
+
+# --- mDNS so the web UI is reachable as http://laser.local
+# (enable once the espressif/mdns component is added)

@@ -1,0 +1,36 @@
+# Rust
+target/
+**/*.rs.bk
+
+# Firmware / ESP-IDF build artefacts
+firmware/target/
+firmware/.embuild/
+firmware/sdkconfig
+firmware/sdkconfig.old
+firmware/managed_components/
+
+# Web build output
+web/dist/
+
+# Local secrets & config (device password, API keys, Wi-Fi creds)
+.env
+*.env.local
+firmware/cfg.toml
+secrets/
+
+# Model training artefacts
+tools/model-train/data/
+tools/model-train/runs/
+*.onnx
+*.safetensors
+
+# Editors / OS
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+.DS_Store
+Thumbs.db
+
+# Agent tooling
+.claude/

@@ -1,0 +1,20 @@
+[package]
+name = "ui-device"
+description = "Slint UI for the 2-inch 240x320 touchscreen (shared by firmware and simulator)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+build = "build.rs"
+
+[dependencies]
+# The final binary picks the backend: firmware = custom MCU platform,
+# simulator = winit. Both use the software renderer so pixels match.
+slint = { workspace = true, features = ["std", "compat-1-2", "renderer-software"] }
+
+[build-dependencies]
+slint-build.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,19 @@
+[package]
+name = "laser-core"
+description = "Platform-independent laser point pipeline: geometry, blanking, colour, safety"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+libm.workspace = true
+serde = { workspace = true, optional = true }
+
+[features]
+default = []
+serde = ["dep:serde"]
+
+[lints]
+workspace = true

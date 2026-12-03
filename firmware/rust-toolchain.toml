@@ -1,0 +1,4 @@
+# riscv32imafc-esp-espidf is a tier-3 target: needs nightly + build-std.
+[toolchain]
+channel = "nightly"
+components = ["rust-src"]
