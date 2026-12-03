@@ -3,37 +3,27 @@
 use std::net::{IpAddr, Ipv4Addr};
 use std::time::{Duration, Instant};
 
+use dac::LaserOutput;
 use dac::etherdream::{EtherDreamOutput, StreamConfig};
 use dac::sim::{self, FakeConfig};
-use dac::{DacId, DacInfo, DacKind, LaserOutput};
 use ether_dream::PlaybackState;
 use laser_core::Point;
 
 #[test]
 fn streams_without_underflow() {
     let fake = sim::spawn(FakeConfig {
+        bind: IpAddr::V4(Ipv4Addr::LOCALHOST),
         tcp_port: 0,
         broadcast: false,
         ..FakeConfig::default()
     })
     .unwrap();
-    let info = DacInfo {
-        id: DacId([0; 6]),
-        kind: DacKind::EtherDream {
-            hw_revision: 0,
-            sw_revision: 0,
-        },
-        addr: IpAddr::V4(Ipv4Addr::LOCALHOST),
-        buffer_capacity: 1800,
-        max_point_rate: 100_000,
-    };
-    // Generous latency target so a loaded CI machine doesn't flake.
+    // Generous latency target so a loaded machine doesn't flake.
     let cfg = StreamConfig {
-        port: fake.local_addr.port(),
         target_buffer_points: 1500,
         ..StreamConfig::default()
     };
-    let mut out = EtherDreamOutput::connect(info, cfg).unwrap();
+    let mut out = EtherDreamOutput::connect(fake.info(), cfg).unwrap();
 
     let circle: Vec<Point> = (0..300)
         .map(|i| {
@@ -64,5 +54,6 @@ fn streams_without_underflow() {
         stats.points_played
     );
     assert_eq!(stats.underflows, 0);
+    assert!(stats.last_points.len() <= dac::sim::PREVIEW_WINDOW);
     out.stop().unwrap();
 }

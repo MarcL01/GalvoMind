@@ -10,7 +10,7 @@ firmware/sdkconfig.old
 firmware/managed_components/
 
 # Web build output
-web/dist/
+web/pkg/
 
 # Local secrets & config (device password, API keys, Wi-Fi creds)
 .env

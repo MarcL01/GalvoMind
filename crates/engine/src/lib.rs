@@ -12,7 +12,7 @@
 //!   only ever swaps frames at loop boundaries (no tearing). It never blocks
 //!   on the renderer; if no new frame is ready it repeats the current one.
 //! * Tasks are created through [`Spawner`], so the firmware can pin them to
-//!   the real-time core with chosen priorities while the simulator uses plain
+//!   the real-time core with chosen priorities while the emulator uses plain
 //!   threads.
 
 mod mailbox;
@@ -80,7 +80,13 @@ impl Default for EngineConfig {
             presets: Vec::new(),
             stream: StreamConfig::default(),
             // Ether Dream broadcast port.
-            discovery_port: Some(7654),
+            // Ether Dream broadcast port. Only the firmware listens for real
+            // DACs; elsewhere DACs are added explicitly (ADR 0005).
+            discovery_port: if cfg!(target_os = "espidf") {
+                Some(7654)
+            } else {
+                None
+            },
             static_dacs: Vec::new(),
             fps: 60,
             safety: SafetyConfig::default(),
@@ -128,6 +134,7 @@ pub struct EngineStatus {
 #[derive(Debug, Clone)]
 pub struct EngineHandle {
     cmd: Sender<Command>,
+    dacs: Sender<DacInfo>,
     status: Arc<Mutex<EngineStatus>>,
 }
 
@@ -135,6 +142,11 @@ impl EngineHandle {
     /// Send a command; silently ignored if the engine has stopped.
     pub fn send(&self, c: Command) {
         let _ = self.cmd.send(c);
+    }
+
+    /// Start streaming to a DAC (no-op if it is already known).
+    pub fn add_dac(&self, info: DacInfo) {
+        let _ = self.dacs.send(info);
     }
 
     #[must_use]
@@ -160,6 +172,7 @@ pub fn start(cfg: EngineConfig, spawner: &Arc<dyn Spawner>) -> io::Result<Engine
     }
 
     if let Some(port) = cfg.discovery_port {
+        let dac_tx = dac_tx.clone();
         let mut disc = dac::discovery::Discovery::bind_port(port)?;
         spawner.spawn(
             "discovery",
@@ -186,6 +199,7 @@ pub fn start(cfg: EngineConfig, spawner: &Arc<dyn Spawner>) -> io::Result<Engine
     )?;
     Ok(EngineHandle {
         cmd: cmd_tx,
+        dacs: dac_tx,
         status,
     })
 }

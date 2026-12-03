@@ -1,13 +1,13 @@
-# Web suite
+# Web suite (browser build)
 
-Leptos CSR app compiled to WebAssembly and served from the device's flash.
-See [docs/web-suite.md](../docs/web-suite.md).
+The suite UI lives in [`crates/suite-ui`](../crates/suite-ui) (Slint). This
+crate compiles it to WebAssembly for the browser; the desktop emulator runs
+the same UI natively. See [docs/web-suite.md](../docs/web-suite.md).
 
 ```sh
-cargo install trunk
-trunk serve              # dev server on http://127.0.0.1:8080
-trunk build --release    # output in dist/ -> gzip -> device `www` partition
+cargo xtask web          # wasm-pack build into web/pkg + gzip size budget check
+cargo xtask web --serve  # same, then serve web/ on http://127.0.0.1:8080
+cargo xtask web --dev    # unoptimised, faster build
 ```
 
-Point the dev server at a running device or simulator with the `[[proxy]]`
-section in `Trunk.toml`.
+Requires `wasm-pack` (`cargo install wasm-pack`).

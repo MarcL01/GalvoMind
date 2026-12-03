@@ -55,6 +55,9 @@ impl Discovery {
                     let Ok(b) = ether_dream::Broadcast::parse(&buf[..n]) else {
                         continue;
                     };
+                    if !crate::output_permitted(from.ip()) {
+                        continue; // real DACs are invisible outside the firmware (ADR 0005)
+                    }
                     let info = DacInfo {
                         id: DacId(b.mac_address),
                         kind: DacKind::EtherDream {
@@ -62,6 +65,7 @@ impl Discovery {
                             sw_revision: b.sw_revision,
                         },
                         addr: from.ip(),
+                        port: ether_dream::COMMAND_PORT,
                         buffer_capacity: b.buffer_capacity,
                         max_point_rate: b.max_point_rate,
                     };

@@ -257,3 +257,139 @@ mod tests {
         );
     }
 }
+
+/// Built-in demo presets (used until the preset library is on the device).
+pub mod demo {
+    use show_model::{
+        AudioFeature, ColorSource, Generator, Layer, LfoShape, ModSource, ModTarget, Modulation,
+        Preset, TransformParams,
+    };
+
+    fn layer(
+        generator: Generator,
+        color: ColorSource,
+        spin: f32,
+        modulations: Vec<Modulation>,
+    ) -> Layer {
+        Layer {
+            generator,
+            color,
+            transform: TransformParams {
+                spin,
+                ..TransformParams::default()
+            },
+            modulations,
+        }
+    }
+
+    fn preset(id: &str, name: &str, layers: Vec<Layer>) -> Preset {
+        Preset {
+            id: id.into(),
+            name: name.into(),
+            layers,
+        }
+    }
+
+    #[must_use]
+    pub fn presets() -> Vec<Preset> {
+        vec![
+            preset(
+                "rainbow-circle",
+                "Rainbow circle",
+                vec![layer(
+                    Generator::Circle { radius: 0.6 },
+                    ColorSource::Rainbow { speed: 0.3 },
+                    0.0,
+                    vec![Modulation {
+                        target: ModTarget::Scale,
+                        source: ModSource::Lfo {
+                            shape: LfoShape::Sine,
+                            hz: 0.5,
+                        },
+                        amount: 0.15,
+                    }],
+                )],
+            ),
+            preset(
+                "spin-triangle",
+                "Spinning triangle",
+                vec![layer(
+                    Generator::Polygon {
+                        sides: 3,
+                        radius: 0.6,
+                    },
+                    ColorSource::Solid {
+                        rgb: [0.0, 1.0, 0.2],
+                    },
+                    45.0,
+                    vec![],
+                )],
+            ),
+            preset(
+                "lissajous",
+                "Lissajous 3:2",
+                vec![layer(
+                    Generator::Lissajous {
+                        a: 3.0,
+                        b: 2.0,
+                        delta: 0.5,
+                        size: 0.6,
+                    },
+                    ColorSource::Rainbow { speed: 0.1 },
+                    10.0,
+                    vec![],
+                )],
+            ),
+            preset(
+                "bass-spiral",
+                "Bass spiral",
+                vec![layer(
+                    Generator::Spiral {
+                        turns: 5.0,
+                        size: 0.7,
+                    },
+                    ColorSource::Palette {
+                        colors: vec![[1.0, 0.0, 0.6], [0.2, 0.2, 1.0]],
+                        speed: 0.4,
+                    },
+                    -30.0,
+                    vec![Modulation {
+                        target: ModTarget::Scale,
+                        source: ModSource::Audio {
+                            feature: AudioFeature::Bass,
+                        },
+                        amount: 0.4,
+                    }],
+                )],
+            ),
+            preset(
+                "double-hex",
+                "Hex tunnel",
+                vec![
+                    layer(
+                        Generator::Polygon {
+                            sides: 6,
+                            radius: 0.7,
+                        },
+                        ColorSource::Solid {
+                            rgb: [0.0, 0.6, 1.0],
+                        },
+                        20.0,
+                        vec![],
+                    ),
+                    layer(
+                        Generator::Polygon {
+                            sides: 6,
+                            radius: 0.35,
+                        },
+                        ColorSource::Solid {
+                            rgb: [1.0, 0.0, 0.8],
+                        },
+                        -40.0,
+                        vec![],
+                    ),
+                ],
+            ),
+        ]
+    }
+}

@@ -1,7 +1,0 @@
-[build]
-target = "index.html"
-dist = "dist"
-
-# During development, proxy API calls to a running device or simulator.
-# [[proxy]]
-# backend = "http://laser.local/api/"

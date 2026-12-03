@@ -16,7 +16,7 @@ thiserror = { workspace = true, features = ["std"] }
 
 [features]
 default = []
-# In-process fake Ether Dream for tests, the simulator and `tools/fake-dac`.
+# In-process fake Ether Dream for tests, the emulator and `tools/fake-dac`.
 sim = []
 
 [dev-dependencies]

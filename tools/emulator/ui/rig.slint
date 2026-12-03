@@ -1,0 +1,93 @@
+// Emulator control window: the simulated laser rig.
+
+import { Button } from "std-widgets.slint";
+
+export struct DacView {
+    name: string,
+    address: string,
+    online: bool,
+    streaming: bool,
+    stats: string,
+    preview: image,
+}
+
+component ProjectorCard inherits Rectangle {
+    in property <DacView> dac;
+    callback toggle();
+    width: 256px;
+    background: #161a22;
+    border-radius: 8px;
+    VerticalLayout {
+        padding: 8px;
+        spacing: 6px;
+        Rectangle {
+            width: 240px;
+            height: 240px;
+            background: black;
+            border-radius: 4px;
+            clip: true;
+            Image { width: 240px; height: 240px; source: root.dac.preview; }
+            if !root.dac.online: Text {
+                text: "UNPLUGGED";
+                color: #f87171;
+                font-size: 18px;
+                font-weight: 800;
+            }
+        }
+        Text { text: root.dac.name; color: #e5e7eb; font-size: 14px; font-weight: 700; }
+        Text { text: root.dac.address; color: #9aa4b2; font-size: 11px; }
+        Text {
+            text: !root.dac.online ? "offline" : root.dac.streaming ? "streaming" : "waiting for engine";
+            color: !root.dac.online ? #f87171 : root.dac.streaming ? #4ade80 : #fbbf24;
+            font-size: 12px;
+        }
+        Text { text: root.dac.stats; color: #9aa4b2; font-size: 11px; wrap: word-wrap; }
+        Button {
+            text: root.dac.online ? "Unplug" : "Plug in";
+            clicked => { root.toggle(); }
+        }
+    }
+}
+
+export component RigWindow inherits Window {
+    title: "Emulator - simulated laser rig";
+    preferred-width: 1110px;
+    preferred-height: 560px;
+    background: #0b0d12;
+
+    in property <[DacView]> dacs;
+    in property <string> engine-stats;
+    in property <bool> can-add: true;
+    callback add-dac();
+    callback toggle-dac(int);
+    callback open-suite();
+
+    VerticalLayout {
+        padding: 12px;
+        spacing: 10px;
+        HorizontalLayout {
+            spacing: 8px;
+            VerticalLayout {
+                Text { text: "Simulated Ether Dreams"; color: #e5e7eb; font-size: 18px; font-weight: 700; }
+                Text { text: root.engine-stats; color: #9aa4b2; font-size: 12px; }
+            }
+            Rectangle { }
+            Button { text: "Add Ether Dream"; enabled: root.can-add; clicked => { root.add-dac(); } }
+            Button { text: "Open design suite"; clicked => { root.open-suite(); } }
+        }
+        HorizontalLayout {
+            spacing: 10px;
+            alignment: start;
+            for d[i] in root.dacs: ProjectorCard {
+                dac: d;
+                toggle => { root.toggle-dac(i); }
+            }
+        }
+        Rectangle { }
+        Text {
+            text: "Real Ether Dreams can only be driven by the ESP32 firmware. This emulator talks to simulated DACs on loopback.";
+            color: #6b7280;
+            font-size: 11px;
+        }
+    }
+}

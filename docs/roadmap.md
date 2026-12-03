@@ -2,7 +2,17 @@
 
 Each phase ends with something you can demo.
 
+## Done in the skeleton
+
+- [x] Host crates with tests, including streaming to simulated Ether Dreams and reconnect after unplug
+- [x] ESP32-only DAC output policy (ADR 0005)
+- [x] Desktop emulator: 2" UI, engine, simulated DACs with beam previews, suite with device mirror
+- [x] Slint design suite skeleton, native and WASM; laser preview rasteriser
+- [x] `cargo xtask` local CI, dev container (ADR 0006)
+
 ## Phase 0: bring-up (de-risk the hardware)
+
+- [ ] Run `cargo xtask ci --linux` in the dev container (needs Docker Desktop + WSL2)
 
 - [ ] Install the ESP Rust toolchain (`espup`, `ldproxy`, `espflash`); `firmware` builds for `riscv32imafc-esp-espidf` with ESP-IDF v5.5.x
 - [ ] Hello world + logging over USB-C UART; confirm PSRAM (32 MB) and flash (16 MB)
@@ -34,7 +44,8 @@ Each phase ends with something you can demo.
 
 ## Phase 3: design suite
 
-- [ ] Leptos router, WebSocket client, unlock flow
+- [ ] Emulator serves the device HTTP/WebSocket API so the browser suite can run against it
+- [ ] Suite: WebSocket client, unlock flow, file import bridge (web-sys)
 - [ ] Preset editor: layers, generators, colours, modulation matrix, live preview
 - [ ] Show timeline (beats/seconds), playlists, transitions
 - [ ] ILDA import/export (`ilda` crate in WASM); text generator (single-stroke font)
@@ -67,4 +78,5 @@ Each phase ends with something you can demo.
 | esp_hosted host/slave version mismatch | Pin component versions; document reflashing the C6 |
 | One lwIP thread for both networks | Measure in phase 1; options: lower web priority, cap WS throughput, move tcpip affinity |
 | Slint memory/CPU on the device | Software renderer + dirty regions; framebuffer in PSRAM; fonts pre-rendered at build time |
-| Web assets outgrow 2 MB | Pre-gzip + `wasm-opt -Oz`; enlarge the `www` partition or serve from microSD |
+| Web assets outgrow 2 MiB (Slint WASM is ~1.65 MiB gzipped today) | Budget enforced by `xtask ci`; `wasm-opt -Oz`, trim features, enlarge `www` or serve from microSD |
+| Slint canvas UI weak at text entry / accessibility in browsers | Thin DOM helpers for file pickers and long text; revisit per ADR 0002 |

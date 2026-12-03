@@ -1,7 +1,7 @@
 {
   "recommendations": [
     "rust-lang.rust-analyzer",
-    "slint.slint",
+    "Slint.slint",
     "tamasfe.even-better-toml"
   ]
 }

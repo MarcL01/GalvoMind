@@ -17,9 +17,16 @@ ESP32-P4-WIFI6-DEV-KIT**:
 - **LLM show design**: bring your own API key in the browser, or connect
   Claude Desktop / Claude Code through the bundled MCP server
 
-> Status: **skeleton**. Host-side crates build and pass tests (including
-> streaming to a simulated Ether Dream); the firmware is scaffolded but not
-> yet built against ESP-IDF. See [docs/roadmap.md](docs/roadmap.md).
+- **Desktop emulator** for development without the board: the real 2" UI,
+  the real engine, simulated Ether Dreams with live beam previews
+
+> Status: **skeleton**. Host crates, the emulator and the browser suite build
+> and pass tests (including streaming to simulated Ether Dreams); the firmware
+> is scaffolded but not yet built against ESP-IDF. See
+> [docs/roadmap.md](docs/roadmap.md).
+
+Only the ESP32 firmware may drive real Ether Dreams; desktop builds are
+limited to simulated DACs on loopback ([ADR 0005](docs/adr/0005-product-scope-and-emulator.md)).
 
 ## Repository layout
 
@@ -33,33 +40,34 @@ crates/
   audio-ai/      audio features + on-device control model
   dac/           LaserOutput trait, discovery, Ether Dream streamer, fake DAC
   engine/        render task + per-DAC streamers (core 1 on the device)
+  laser-preview/ beam rasteriser for previews (additive light + glow)
+  suite-ui/      Slint design suite (browser via web/, desktop via emulator)
   api-types/     REST/WS types, auth handshake, display-mirror wire format
   ui-device/     Slint UI for the 240x320 touchscreen
 firmware/        ESP32-P4 firmware (separate workspace: nightly + ESP-IDF)
-web/             Leptos (WASM) web suite
+web/             suite-ui compiled to WASM for the browser
 tools/
-  simulator/     device UI + engine on your desktop
-  fake-dac/      Ether Dream emulator with ASCII preview
+  emulator/      desktop device emulator (UI + engine + simulated DACs + suite)
+  fake-dac/      stand-alone fake Ether Dream with ASCII preview
   laser-mcp/     MCP server for LLM-driven show design
-docs/            architecture, hardware, security, safety, AI, roadmap, ADRs
+xtask/           local CI and dev tasks (`cargo xtask help`)
+.devcontainer/   Linux image with every toolchain, incl. ESP-IDF
+docs/            architecture, hardware, security, safety, AI, tooling, ADRs
 ```
 
 ## Quick start (no hardware needed)
 
 ```sh
-cargo test                       # all host crates, incl. streaming to a fake Ether Dream
-cargo run -p simulator           # the real device UI + engine in a 240x320 window
-cargo run -p fake-dac            # pretend to be an Ether Dream on your LAN
+cargo xtask emulator             # device UI + engine + simulated Ether Dreams + design suite
+cargo xtask web --serve          # browser suite on http://127.0.0.1:8080 (needs wasm-pack)
+cargo xtask ci                   # local CI: fmt, clippy, tests, web size budget, firmware
+cargo run -p fake-dac            # pretend to be an Ether Dream on your LAN (for the firmware)
 cargo run -p laser-mcp -- schema # print the show JSON Schema
 ```
 
-Web suite (needs `cargo install trunk`):
-
-```sh
-cd web && trunk serve
-```
-
-Firmware: see [firmware/README.md](firmware/README.md).
+There is no CI on GitHub: run `cargo xtask ci` before pushing
+([tooling](docs/tooling.md)). Firmware: [firmware/README.md](firmware/README.md)
+or the dev container.
 
 ## Documentation
 
@@ -69,6 +77,7 @@ Firmware: see [firmware/README.md](firmware/README.md).
 - [Laser safety](docs/laser-safety.md)
 - [Audio AI](docs/ai-audio.md)
 - [Web suite & LLM integration](docs/web-suite.md)
+- [Tooling, local CI, platforms](docs/tooling.md)
 - [Ether Dream protocol notes](docs/ether-dream-protocol.md)
 - [Decisions (ADRs)](docs/adr/)
 

@@ -1,9 +1,9 @@
 //! The touchscreen UI, platform-agnostic.
 //!
-//! Platform glue (firmware or simulator) creates a [`DeviceUi`], pushes state
+//! Platform glue (firmware or emulator) creates a [`DeviceUi`], pushes state
 //! with [`apply`] and receives user intent as [`UiAction`]s via
 //! [`connect_actions`]. Keeping the glue this thin is what makes the
-//! simulator, the real display and the web mirror behave identically.
+//! emulator, the real display and the web mirror behave identically.
 
 #[allow(clippy::all, clippy::pedantic, missing_debug_implementations)]
 mod generated {

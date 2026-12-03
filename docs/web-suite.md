@@ -1,9 +1,11 @@
 # Web suite
 
-Served from the device's flash (`www` partition, pre-gzipped), built with
-**Leptos** (Rust -> WASM) using `trunk`. It shares crates with the firmware:
-`api-types` for messages, plus `show-model`, `show-engine` and `laser-core`
-for editing and previews.
+Served from the device's flash (`www` partition, pre-gzipped). The UI is
+**Slint** (`crates/suite-ui`), compiled to WASM by `web/` with `wasm-pack`
+(`cargo xtask web`); the desktop emulator runs the same UI natively. It
+shares crates with the firmware: `api-types` for messages, plus
+`show-model`, `show-engine` and `laser-core` for editing and previews.
+Bundle budget: 2 MiB gzipped, checked by `cargo xtask ci`.
 
 ## Pages
 
@@ -15,9 +17,10 @@ for editing and previews.
 | **Display** | Pixel-exact mirror of the 2" screen (`/display?embed=1` for iframes) | Touch the mirror to control the real UI |
 | **Settings** | Firmware info | Password, Wi-Fi, laser network (DHCP server/static), projector geometry (size/offset/rotation/keystone), safety zones, colour calibration, AI settings, OTA update |
 
-The preview renderer uses `show-engine` + `laser-core` in WASM and draws to a
-canvas (WebGL2 later, with beam persistence/glow), so it shows the projector's
-real point output, including blanking.
+The preview runs `show-engine` + `laser-core` (blanking included) and
+rasterises the points with `laser-preview` (additive beams + glow) into a
+Slint image, so it shows the projector's real point output. The emulator
+uses the same rasteriser for its simulated projectors.
 
 ## LLM assistant
 
@@ -59,10 +62,10 @@ Why not run MCP on the device: an MCP server on the PC can render previews,
 keep conversation-sized payloads off the microcontroller, and avoids running
 another always-on authenticated service on the laser controller.
 
-## Why Leptos and not Slint for the web app
+## Why Slint for the web app too
 
-See [ADR 0002](adr/0002-web-ui-leptos.md). Short version: Slint is ideal for
-the 2" screen. A desktop-class editor (forms, text input, file import,
-drag-and-drop timeline, accessibility) fits the DOM better, and the
-"identical to the device" requirement is met by streaming real device pixels
-rather than re-rendering Slint in the browser.
+See [ADR 0002](adr/0002-web-ui-slint.md): one UI toolkit across device,
+desktop and browser, and the suite can be developed natively. The costs
+(canvas text input, accessibility, bundle size) and their mitigations are
+listed there. The Display page still shows streamed device pixels, not a
+re-rendered copy of the device UI.

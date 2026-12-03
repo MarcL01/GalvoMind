@@ -21,7 +21,6 @@ use crate::{DacError, DacInfo, LaserOutput, to_ether_dream};
 /// Streaming parameters.
 #[derive(Debug, Clone, Copy)]
 pub struct StreamConfig {
-    pub port: u16,
     pub point_rate: u32,
     /// Buffer level to maintain. `points / point_rate` is the output latency
     /// (900 points at 30 kpps = 30 ms).
@@ -34,7 +33,6 @@ pub struct StreamConfig {
 impl Default for StreamConfig {
     fn default() -> Self {
         Self {
-            port: ether_dream::COMMAND_PORT,
             point_rate: 30_000,
             target_buffer_points: 900,
             start_threshold: 600,
@@ -58,10 +56,16 @@ impl EtherDreamOutput {
     /// Connect, clear any e-stop left over from a previous session and prepare for streaming.
     ///
     /// # Errors
-    /// Network failures or a DAC that refuses to prepare.
+    /// [`DacError::NotPermitted`] for non-loopback addresses outside the
+    /// firmware, network failures, or a DAC that refuses to prepare.
     pub fn connect(info: DacInfo, cfg: StreamConfig) -> Result<Self, DacError> {
-        let stream =
-            TcpStream::connect_timeout(&SocketAddr::new(info.addr, cfg.port), cfg.connect_timeout)?;
+        if !crate::output_permitted(info.addr) {
+            return Err(DacError::NotPermitted(info.addr));
+        }
+        let stream = TcpStream::connect_timeout(
+            &SocketAddr::new(info.addr, info.port),
+            cfg.connect_timeout,
+        )?;
         stream.set_nodelay(true)?;
         stream.set_read_timeout(Some(Duration::from_secs(1)))?;
         let mut out = Self {

@@ -1,18 +1,26 @@
 [package]
-name = "simulator"
-description = "Desktop simulator: real device UI in a 240x320 window + real engine, streaming to a fake or real DAC"
+name = "emulator"
+description = "Desktop device emulator: the real 2-inch UI, the real engine, simulated Ether Dreams with live laser previews, and the design suite"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
 publish.workspace = true
+build = "build.rs"
 
 [dependencies]
 ui-device.workspace = true
+suite-ui.workspace = true
 engine.workspace = true
-show-model.workspace = true
+show-engine.workspace = true
+laser-core.workspace = true
+laser-preview.workspace = true
+ether-dream.workspace = true
 dac = { workspace = true, features = ["sim"] }
 slint = { workspace = true, features = ["std", "compat-1-2", "backend-winit", "renderer-software"] }
+
+[build-dependencies]
+slint-build.workspace = true
 
 [lints]
 workspace = true

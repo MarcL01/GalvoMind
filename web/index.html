@@ -3,9 +3,18 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Laser Control</title>
-    <link data-trunk rel="css" href="style.css" />
-    <link data-trunk rel="rust" data-wasm-opt="z" />
+    <title>Laser Suite</title>
+    <style>
+      html, body { margin: 0; height: 100%; background: #0b0d12; overflow: hidden; }
+      canvas { display: block; width: 100vw; height: 100vh; outline: none; }
+    </style>
   </head>
-  <body></body>
+  <body>
+    <!-- Slint renders into the canvas with id "canvas". -->
+    <canvas id="canvas"></canvas>
+    <script type="module">
+      import init from "./pkg/web.js";
+      init();
+    </script>
+  </body>
 </html>

@@ -2,7 +2,7 @@
 //!
 //! `no_std` + `alloc` so the *exact same code* runs on the ESP32-P4 (real
 //! output), in the browser via WASM (editor previews) and on the desktop
-//! (simulator, tests). If a preview looks right in the web editor, the laser
+//! (emulator, tests). If a preview looks right in the web editor, the laser
 //! receives the same points.
 //!
 //! Pipeline (see `docs/architecture.md`):

@@ -1,0 +1,196 @@
+// The design & control suite. Same component in the browser (WASM) and in
+// the desktop emulator. Pages: Dashboard, Editor, Shows, Display, Settings.
+
+import { Button, LineEdit, ListView } from "std-widgets.slint";
+
+export struct PresetItem {
+    id: string,
+    name: string,
+}
+
+component NavButton inherits Rectangle {
+    in property <string> text;
+    in property <bool> active;
+    callback clicked;
+    height: 36px;
+    border-radius: 6px;
+    background: root.active ? #232937 : touch.has-hover ? #1a1f29 : transparent;
+    Text {
+        x: 12px;
+        text: root.text;
+        color: root.active ? #e5e7eb : #9aa4b2;
+        font-size: 14px;
+        vertical-alignment: center;
+    }
+    touch := TouchArea {
+        clicked => { root.clicked(); }
+    }
+}
+
+component Card inherits Rectangle {
+    background: #161a22;
+    border-radius: 8px;
+}
+
+component Placeholder inherits Card {
+    in property <string> title;
+    in property <string> body;
+    VerticalLayout {
+        padding: 20px;
+        spacing: 8px;
+        alignment: start;
+        Text { text: root.title; color: #e5e7eb; font-size: 20px; font-weight: 700; }
+        Text { text: root.body; color: #9aa4b2; font-size: 14px; wrap: word-wrap; }
+    }
+}
+
+export component SuiteWindow inherits Window {
+    title: "Laser Suite";
+    preferred-width: 1200px;
+    preferred-height: 760px;
+    min-width: 900px;
+    min-height: 560px;
+    background: #0b0d12;
+
+    in-out property <int> page: 1;
+    in property <bool> unlocked;
+    in property <string> connection-label: "Not connected";
+    in property <[PresetItem]> presets;
+    in-out property <int> selected-preset: 0;
+    in property <image> preview;
+    in property <string> preview-stats;
+    in property <image> device-screen;
+
+    callback preset-selected(int);
+    callback play-selected();
+    callback unlock(string);
+
+    HorizontalLayout {
+        Rectangle {
+            width: 210px;
+            background: #11141b;
+            VerticalLayout {
+                padding: 14px;
+                spacing: 4px;
+                alignment: start;
+                Text { text: "LASER SUITE"; color: #a855f7; font-size: 16px; font-weight: 800; }
+                Text { text: root.connection-label; color: #9aa4b2; font-size: 11px; }
+                Rectangle { height: 14px; }
+                for label[i] in ["Dashboard", "Editor", "Shows", "Display", "Settings"]: NavButton {
+                    text: label;
+                    active: root.page == i;
+                    clicked => { root.page = i; }
+                }
+                Rectangle { height: 14px; }
+                Text {
+                    text: root.unlocked ? "Unlocked" : "Read-only";
+                    color: root.unlocked ? #4ade80 : #fbbf24;
+                    font-size: 12px;
+                }
+            }
+        }
+
+        Rectangle {
+            if root.page == 0: Placeholder {
+                x: 16px; y: 16px; width: parent.width - 32px; height: parent.height - 32px;
+                title: "Dashboard";
+                body: "Live status, DAC list with buffer health, audio level, play/stop/blackout and the embedded device display. Controls unlock after entering the device password.";
+            }
+
+            if root.page == 1: HorizontalLayout {
+                padding: 16px;
+                spacing: 16px;
+                Card {
+                    width: 260px;
+                    VerticalLayout {
+                        padding: 12px;
+                        spacing: 8px;
+                        Text { text: "Presets"; color: #e5e7eb; font-size: 16px; font-weight: 700; }
+                        ListView {
+                            for p[i] in root.presets: Rectangle {
+                                height: 34px;
+                                border-radius: 4px;
+                                background: i == root.selected-preset ? #232937 : transparent;
+                                Text { x: 8px; text: p.name; color: #e5e7eb; font-size: 13px; vertical-alignment: center; }
+                                TouchArea {
+                                    clicked => {
+                                        root.selected-preset = i;
+                                        root.preset-selected(i);
+                                    }
+                                }
+                            }
+                        }
+                        Button {
+                            text: "Play on device";
+                            enabled: root.unlocked;
+                            clicked => { root.play-selected(); }
+                        }
+                    }
+                }
+                VerticalLayout {
+                    spacing: 8px;
+                    Text { text: "Preview (same renderer as the projector)"; color: #9aa4b2; font-size: 13px; }
+                    Rectangle {
+                        background: black;
+                        border-radius: 8px;
+                        clip: true;
+                        Image {
+                            width: 100%;
+                            height: 100%;
+                            source: root.preview;
+                            image-fit: contain;
+                        }
+                    }
+                    Text { text: root.preview-stats; color: #9aa4b2; font-size: 11px; }
+                }
+            }
+
+            if root.page == 2: Placeholder {
+                x: 16px; y: 16px; width: parent.width - 32px; height: parent.height - 32px;
+                title: "Shows";
+                body: "Show library, cue timeline (beats or seconds), playlists, ILDA import and the LLM assistant.";
+            }
+
+            if root.page == 3: VerticalLayout {
+                padding: 16px;
+                spacing: 8px;
+                alignment: start;
+                Text { text: "Device display"; color: #e5e7eb; font-size: 20px; font-weight: 700; }
+                Text { text: "Pixel-exact mirror of the 2\" touchscreen. Touch input requires unlock."; color: #9aa4b2; font-size: 13px; }
+                Rectangle {
+                    width: 242px;
+                    height: 322px;
+                    border-width: 1px;
+                    border-color: #333;
+                    background: black;
+                    Image {
+                        width: 240px;
+                        height: 320px;
+                        source: root.device-screen;
+                        image-rendering: pixelated;
+                    }
+                }
+            }
+
+            if root.page == 4: VerticalLayout {
+                padding: 16px;
+                spacing: 10px;
+                alignment: start;
+                Text { text: "Settings"; color: #e5e7eb; font-size: 20px; font-weight: 700; }
+                Text { text: "Enter the device password to unlock control."; color: #9aa4b2; font-size: 13px; }
+                HorizontalLayout {
+                    spacing: 8px;
+                    width: 420px;
+                    pw := LineEdit {
+                        input-type: password;
+                        placeholder-text: "Device password";
+                    }
+                    Button {
+                        text: "Unlock";
+                        clicked => { root.unlock(pw.text); }
+                    }
+                }
+            }
+        }
+    }
+}

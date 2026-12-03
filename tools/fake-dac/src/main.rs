@@ -1,6 +1,6 @@
 //! `cargo run -p fake-dac -- [--port 7765] [--no-broadcast]`
 //!
-//! Pretends to be an Ether Dream so the firmware, simulator or any ILDA
+//! Pretends to be an Ether Dream so the firmware, emulator or any ILDA
 //! software can stream to it. Prints throughput, underflows and a coarse
 //! ASCII render of the latest points once per second.
 

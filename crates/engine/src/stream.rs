@@ -58,6 +58,10 @@ impl Streamer {
                         log::warn!("{}: stream error: {e}", self.info.id);
                     }
                 }
+                Err(e @ dac::DacError::NotPermitted(_)) => {
+                    log::error!("{}: {e}", self.info.id);
+                    return;
+                }
                 Err(e) => log::warn!("{}: connect failed: {e}", self.info.id),
             }
             self.update(|d| {

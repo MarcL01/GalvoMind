@@ -42,6 +42,9 @@ pub struct DacInfo {
     pub id: DacId,
     pub kind: DacKind,
     pub addr: IpAddr,
+    /// TCP command port (always 7765 on real Ether Dreams; simulated DACs
+    /// on loopback each get their own).
+    pub port: u16,
     pub buffer_capacity: u16,
     pub max_point_rate: u32,
 }
@@ -59,6 +62,18 @@ pub enum DacError {
     },
     #[error("DAC is in emergency stop")]
     EmergencyStop,
+    #[error("output to {0} refused: only the ESP32 firmware may drive real DACs (ADR 0005)")]
+    NotPermitted(IpAddr),
+}
+
+/// Whether this build may stream to a DAC at `addr`.
+///
+/// Real laser output is reserved for the ESP32 firmware. Every other build
+/// (emulator, tools, tests) can only reach simulated DACs on loopback, so a
+/// desktop tool can never fire a real projector by accident. See ADR 0005.
+#[must_use]
+pub fn output_permitted(addr: IpAddr) -> bool {
+    cfg!(target_os = "espidf") || addr.is_loopback()
 }
 
 /// A connected, streaming laser output. One instance per DAC, owned by that

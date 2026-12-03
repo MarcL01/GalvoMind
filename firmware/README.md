@@ -9,6 +9,10 @@ Separate Cargo workspace: nightly toolchain, `build-std`, target
 
 ## Toolchain
 
+Easiest: the dev container (`.devcontainer/`, see [docs/tooling.md](../docs/tooling.md))
+has everything below preinstalled; run `cargo xtask fw build` from the repo
+root. Natively:
+
 ```sh
 cargo install espup ldproxy espflash
 espup install            # not strictly needed for RISC-V, but installs helpers

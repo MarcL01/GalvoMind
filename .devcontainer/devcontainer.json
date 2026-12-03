@@ -1,0 +1,26 @@
+{
+  "name": "laser-dev",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "remoteUser": "dev",
+  "mounts": [
+    "source=laser-cargo-target,target=/cargo-target,type=volume",
+    "source=laser-cargo-registry,target=/usr/local/cargo/registry,type=volume",
+    "source=laser-espressif,target=/home/dev/.espressif,type=volume"
+  ],
+  "forwardPorts": [
+    8080
+  ],
+  "postCreateCommand": "cargo fetch",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "rust-lang.rust-analyzer",
+        "Slint.slint",
+        "tamasfe.even-better-toml",
+        "vadimcn.vscode-lldb"
+      ]
+    }
+  }
+}

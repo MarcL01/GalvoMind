@@ -14,13 +14,16 @@ members = [
     "crates/show-model",
     "crates/show-engine",
     "crates/engine",
+    "crates/laser-preview",
+    "crates/suite-ui",
     "crates/api-types",
     "crates/audio-ai",
     "crates/ui-device",
     "tools/fake-dac",
-    "tools/simulator",
+    "tools/emulator",
     "tools/laser-mcp",
     "web",
+    "xtask",
 ]
 # `web` only makes sense for wasm32; plain `cargo build`/`cargo test` skip it.
 default-members = [
@@ -31,11 +34,13 @@ default-members = [
     "crates/show-model",
     "crates/show-engine",
     "crates/engine",
+    "crates/laser-preview",
+    "crates/suite-ui",
     "crates/api-types",
     "crates/audio-ai",
     "crates/ui-device",
     "tools/fake-dac",
-    "tools/simulator",
+    "tools/emulator",
     "tools/laser-mcp",
 ]
 exclude = ["firmware"]
@@ -43,7 +48,7 @@ exclude = ["firmware"]
 [workspace.package]
 version = "0.1.0"
 edition = "2024"
-rust-version = "1.88"
+rust-version = "1.95"
 license = "MIT OR Apache-2.0"
 publish = false
 
@@ -55,7 +60,8 @@ dac = { path = "crates/dac" }
 show-model = { path = "crates/show-model" }
 show-engine = { path = "crates/show-engine" }
 engine = { path = "crates/engine" }
-api-types = { path = "crates/api-types" }
+laser-preview = { path = "crates/laser-preview" }
+suite-ui = { path = "crates/suite-ui" }
 audio-ai = { path = "crates/audio-ai" }
 ui-device = { path = "crates/ui-device" }
 

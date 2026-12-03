@@ -7,7 +7,7 @@
   ┌──────────────┐                    ┌───────────────────────────────┐          ┌──────────────┐
   │ Browser      │  HTTP + WebSocket  │ ESP32-P4  (Waveshare dev kit) │  TCP/UDP │ Ether Dream  │──► ILDA projector
   │  web suite   │◄──────────────────►│                               │◄────────►│ Ether Dream  │──► ILDA projector
-  │  (Leptos/    │                    │ core 0: Wi-Fi, web, Slint UI  │  switch  │ (IDN later)  │
+  │  (Slint/     │                    │ core 0: Wi-Fi, web, Slint UI  │  switch  │ (IDN later)  │
   │   WASM)      │                    │ core 1: laser engine, audio   │  or      └──────────────┘
   └──────┬───────┘                    │                               │  direct
          │ optional                   │  ESP32-C6 ── SDIO ── Wi-Fi 6  │
@@ -91,10 +91,13 @@ compile to WASM. **The editor preview runs the exact code the projector runs.**
 | `crates/engine` | device, desktop | Render task, per-DAC streamers, discovery; platform-agnostic `Spawner` |
 | `crates/api-types` | device, browser | REST/WS messages, auth handshake, display-mirror wire format |
 | `crates/ui-device` | device, desktop | Slint UI for the 2" screen |
+| `crates/laser-preview` | desktop, browser | Beam rasteriser for previews (additive light + glow) |
+| `crates/suite-ui` | desktop, browser | Slint design suite, shared by `web/` and the emulator |
 | `firmware/` | ESP32-P4 | Wiring: Wi-Fi, Ethernet, HTTP, LCD/touch, audio, task pinning |
-| `web/` | browser | Leptos design and control suite |
-| `tools/simulator` | desktop | Device UI + engine in a window, with a fake or real DAC |
-| `tools/fake-dac` | desktop | Ether Dream emulator with an ASCII preview |
+| `web/` | browser | `suite-ui` compiled to WASM |
+| `tools/emulator` | desktop | Device emulator: 2" UI, engine, simulated Ether Dreams with previews, suite |
+| `tools/fake-dac` | desktop | Stand-alone fake Ether Dream (for testing the firmware) |
+| `xtask/` | desktop | Local CI and dev tasks ([tooling.md](tooling.md)) |
 | `tools/laser-mcp` | desktop | MCP server for LLM-driven show design |
 
 ## The 2" display and its web mirror
@@ -125,9 +128,16 @@ display module) can hold large ILDA libraries later.
 
 ## Web suite
 
-See [web-suite.md](web-suite.md). In short: Leptos (Rust -> WASM) served from
-flash, talking to `/api` and `/ws`, read-only until unlocked with the device
-password ([security.md](security.md)).
+See [web-suite.md](web-suite.md). In short: Slint compiled to WASM, served
+from flash, talking to `/api` and `/ws`, read-only until unlocked with the
+device password ([security.md](security.md)).
+
+## Who may drive lasers
+
+Only the firmware. Desktop builds can stream to loopback (simulated DACs)
+and nothing else, enforced by `dac::output_permitted`
+([ADR 0005](adr/0005-product-scope-and-emulator.md)). Development without
+hardware happens in `tools/emulator`.
 
 ## AI
 
