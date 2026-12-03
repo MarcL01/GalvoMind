@@ -5,7 +5,7 @@
 //! are validated against `show-model` before upload, and every point still
 //! goes through the device's safety stage.
 //!
-//! Status: skeleton. `laser-mcp schema` prints the JSON Schema the tools use.
+//! Status: skeleton. `galvomind-mcp schema` prints the JSON Schema the tools use.
 //! TODO(phase-5): implement with the `rmcp` crate; tools below.
 
 /// Planned MCP tools: `(name, description)`.
@@ -32,10 +32,10 @@ fn main() {
         let s = serde_json::to_string_pretty(&show_model::show_schema()).expect("schema json");
         println!("{s}");
     } else {
-        eprintln!("laser-mcp (skeleton). Planned tools:");
+        eprintln!("galvomind-mcp (skeleton). Planned tools:");
         for (name, desc) in TOOLS {
             eprintln!("  {name:<16} {desc}");
         }
-        eprintln!("\nRun `laser-mcp schema` to print the show JSON Schema.");
+        eprintln!("\nRun `galvomind-mcp schema` to print the show JSON Schema.");
     }
 }

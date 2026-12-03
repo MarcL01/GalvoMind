@@ -1,4 +1,6 @@
-# Laser Controller (working title)
+# GalvoMind
+
+**AI-driven laser show controller.**
 
 A standalone, all-Rust ILDA laser show controller built on the **Waveshare
 ESP32-P4-WIFI6-DEV-KIT**:
@@ -49,7 +51,7 @@ web/             suite-ui compiled to WASM for the browser
 tools/
   emulator/      desktop device emulator (UI + engine + simulated DACs + suite)
   fake-dac/      stand-alone fake Ether Dream with ASCII preview
-  laser-mcp/     MCP server for LLM-driven show design
+  galvomind-mcp/     MCP server for LLM-driven show design
 xtask/           local CI and dev tasks (`cargo xtask help`)
 .devcontainer/   Linux image with every toolchain, incl. ESP-IDF
 docs/            architecture, hardware, security, safety, AI, tooling, ADRs
@@ -62,7 +64,7 @@ cargo xtask emulator             # device UI + engine + simulated Ether Dreams +
 cargo xtask web --serve          # browser suite on http://127.0.0.1:8080 (needs wasm-pack)
 cargo xtask ci                   # local CI: fmt, clippy, tests, web size budget, firmware
 cargo run -p fake-dac            # pretend to be an Ether Dream on your LAN (for the firmware)
-cargo run -p laser-mcp -- schema # print the show JSON Schema
+cargo run -p galvomind-mcp -- schema # print the show JSON Schema
 ```
 
 There is no CI on GitHub: run `cargo xtask ci` before pushing

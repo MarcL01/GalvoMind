@@ -39,7 +39,7 @@ Each phase ends with something you can demo.
 - [ ] LittleFS on `storage`: presets and shows as `show-model` JSON
 - [ ] NVS settings (Wi-Fi, password hash, network mode, projector geometry, safety zones)
 - [ ] OTA update from the web UI (two app slots); web assets update the `www` partition
-- [ ] mDNS `laser.local`; AP fallback for first-time Wi-Fi setup
+- [ ] mDNS `galvomind.local`; AP fallback for first-time Wi-Fi setup
 - [ ] Per-projector settings: geometry, colour calibration, safety profile
 
 ## Phase 3: design suite
@@ -61,7 +61,7 @@ Each phase ends with something you can demo.
 ## Phase 5: LLM integration
 
 - [ ] Browser assistant (user's API key, structured outputs against the `show-model` schema)
-- [ ] `laser-mcp` with `rmcp`: tools in docs/web-suite.md, local PNG previews
+- [ ] `galvomind-mcp` with `rmcp`: tools in docs/web-suite.md, local PNG previews
 
 ## Later
 

@@ -22,8 +22,8 @@ pub struct Config {
 }
 
 pub const CONFIG: Config = Config {
-    wifi_ssid: env_or!("LASER_WIFI_SSID", ""),
-    wifi_psk: env_or!("LASER_WIFI_PSK", ""),
-    control_password: env_or!("LASER_CONTROL_PASSWORD", "change-me"),
-    hostname: env_or!("LASER_HOSTNAME", "laser"),
+    wifi_ssid: env_or!("GALVOMIND_WIFI_SSID", ""),
+    wifi_psk: env_or!("GALVOMIND_WIFI_PSK", ""),
+    control_password: env_or!("GALVOMIND_CONTROL_PASSWORD", "change-me"),
+    hostname: env_or!("GALVOMIND_HOSTNAME", "galvomind"),
 };

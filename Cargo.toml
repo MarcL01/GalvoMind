@@ -21,7 +21,7 @@ members = [
     "crates/ui-device",
     "tools/fake-dac",
     "tools/emulator",
-    "tools/laser-mcp",
+    "tools/galvomind-mcp",
     "web",
     "xtask",
 ]
@@ -41,7 +41,7 @@ default-members = [
     "crates/ui-device",
     "tools/fake-dac",
     "tools/emulator",
-    "tools/laser-mcp",
+    "tools/galvomind-mcp",
 ]
 exclude = ["firmware"]
 

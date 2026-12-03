@@ -27,7 +27,7 @@ Hardening:
 - Login rate limit: 5 attempts per minute per IP, with backoff after that.
 - Tokens expire after 12 hours idle and are dropped on reboot.
 - "Lock" button in the UI, plus a "lock all sessions" option on the touchscreen.
-- Password set at build time (`LASER_CONTROL_PASSWORD`); phase 2 lets you
+- Password set at build time (`GALVOMIND_CONTROL_PASSWORD`); phase 2 lets you
   change it from the touchscreen (stored in NVS as a salted hash).
 
 ## Known limitations (deliberate)

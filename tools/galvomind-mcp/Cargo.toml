@@ -1,5 +1,5 @@
 [package]
-name = "laser-mcp"
+name = "galvomind-mcp"
 description = "MCP server so an LLM (Claude Desktop, Claude Code, ...) can design and run shows on the device"
 version.workspace = true
 edition.workspace = true

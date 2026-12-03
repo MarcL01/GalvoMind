@@ -33,5 +33,5 @@ CONFIG_HTTPD_MAX_REQ_HDR_LEN=1024
 # CONFIG_ESP_HOSTED_SDIO_HOST_INTERFACE=y
 # CONFIG_ESP_WIFI_REMOTE_LIBRARY_HOSTED=y
 
-# --- mDNS so the web UI is reachable as http://laser.local
+# --- mDNS so the web UI is reachable as http://galvomind.local
 # (enable once the espressif/mdns component is added)

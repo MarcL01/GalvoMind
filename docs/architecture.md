@@ -14,13 +14,13 @@
   ┌──────▼───────┐                    │  2" ST7789 + CST816D touch    │
   │ LLM (Claude) │                    │  onboard mic ── I2S codec     │
   │ via API key  │                    └───────────────────────────────┘
-  │ or laser-mcp │
+  │ or galvomind-mcp │
   └──────────────┘
 ```
 
 **Guiding principle: the browser is the workstation, the ESP32 is the player.**
 Editing, previews, ILDA conversion and LLM calls run in the browser (or on
-your PC via `laser-mcp`). The device stores shows, renders them in real time
+your PC via `galvomind-mcp`). The device stores shows, renders them in real time
 and streams points. This keeps the firmware small and its timing predictable.
 
 ## Two networks
@@ -28,7 +28,7 @@ and streams points. This keeps the firmware small and its timing predictable.
 | Interface | Role | Why |
 |---|---|---|
 | **Ethernet (RJ45, 100 Mbit)** | Laser network: Ether Dreams, directly or through a dumb switch | Wired, low jitter, isolated from guest Wi-Fi traffic. The P4 runs a **DHCP server** here so DACs get addresses with no router. |
-| **Wi-Fi 6 (via the onboard ESP32-C6)** | Control network: web suite, MCP | Joins your existing LAN so phones and laptops can reach `http://laser.local`. |
+| **Wi-Fi 6 (via the onboard ESP32-C6)** | Control network: web suite, MCP | Joins your existing LAN so phones and laptops can reach `http://galvomind.local`. |
 
 Discovery is passive: every Ether Dream broadcasts a 36-byte status packet on
 UDP 7654 once a second, and the engine starts a streamer for each new MAC it
@@ -98,7 +98,7 @@ compile to WASM. **The editor preview runs the exact code the projector runs.**
 | `tools/emulator` | desktop | Device emulator: 2" UI, engine, simulated Ether Dreams with previews, suite |
 | `tools/fake-dac` | desktop | Stand-alone fake Ether Dream (for testing the firmware) |
 | `xtask/` | desktop | Local CI and dev tasks ([tooling.md](tooling.md)) |
-| `tools/laser-mcp` | desktop | MCP server for LLM-driven show design |
+| `tools/galvomind-mcp` | desktop | MCP server for LLM-driven show design |
 
 ## The 2" display and its web mirror
 

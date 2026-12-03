@@ -1,7 +1,7 @@
 # ESP32-P4 firmware. Separate workspace: nightly + build-std + ESP-IDF.
 # Build: see firmware/README.md (`cargo build --release` from this folder).
 [package]
-name = "firmware"
+name = "galvomind"
 version = "0.1.0"
 edition = "2024"
 rust-version = "1.95"
@@ -11,7 +11,7 @@ publish = false
 [workspace]
 
 [[bin]]
-name = "firmware"
+name = "galvomind"
 harness = false # no test harness on the target
 
 [profile.release]

@@ -1,13 +1,13 @@
 {
-  "name": "laser-dev",
+  "name": "galvomind-dev",
   "build": {
     "dockerfile": "Dockerfile"
   },
   "remoteUser": "dev",
   "mounts": [
-    "source=laser-cargo-target,target=/cargo-target,type=volume",
-    "source=laser-cargo-registry,target=/usr/local/cargo/registry,type=volume",
-    "source=laser-espressif,target=/home/dev/.espressif,type=volume"
+    "source=galvomind-cargo-target,target=/cargo-target,type=volume",
+    "source=galvomind-cargo-registry,target=/usr/local/cargo/registry,type=volume",
+    "source=galvomind-espressif,target=/home/dev/.espressif,type=volume"
   ],
   "forwardPorts": [
     8080

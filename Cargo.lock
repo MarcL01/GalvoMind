@@ -1332,6 +1332,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "galvomind-mcp"
+version = "0.1.0"
+dependencies = [
+ "serde_json",
+ "show-model",
+]
+
+[[package]]
 name = "gbm"
 version = "0.18.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2299,14 +2307,6 @@ version = "0.1.0"
 dependencies = [
  "libm",
  "serde",
-]
-
-[[package]]
-name = "laser-mcp"
-version = "0.1.0"
-dependencies = [
- "serde_json",
- "show-model",
 ]
 
 [[package]]

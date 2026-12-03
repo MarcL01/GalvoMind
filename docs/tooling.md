@@ -51,11 +51,11 @@ fails instead. `ci --linux` always runs strict.
 
 Open the folder in VS Code and choose **Reopen in Container**, or use the
 devcontainer CLI. Image: `.devcontainer/Dockerfile`. The first firmware
-build downloads ESP-IDF v5.5.4 into the `laser-espressif` volume and takes a
+build downloads ESP-IDF v5.5.4 into the `galvomind-espressif` volume and takes a
 while; later builds are incremental.
 
-Volumes (remove with `docker volume rm` to reset): `laser-cargo-target`,
-`laser-cargo-registry`, `laser-espressif`.
+Volumes (remove with `docker volume rm` to reset): `galvomind-cargo-target`,
+`galvomind-cargo-registry`, `galvomind-espressif`.
 
 ## Toolchains
 

@@ -26,7 +26,7 @@ use esp_idf_svc::nvs::EspDefaultNvsPartition;
 fn main() -> anyhow::Result<()> {
     esp_idf_svc::sys::link_patches();
     esp_idf_svc::log::EspLogger::initialize_default();
-    log::info!("laser controller {} starting", env!("CARGO_PKG_VERSION"));
+    log::info!("GalvoMind {} starting", env!("CARGO_PKG_VERSION"));
 
     let cfg = config::CONFIG;
     let peripherals = Peripherals::take()?;

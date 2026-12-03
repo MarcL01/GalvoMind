@@ -190,9 +190,9 @@ fn ci(quick: bool, strict: bool) -> Result {
 }
 
 /// Run CI inside the dev container image, e.g. from Windows. Caches live in
-/// named Docker volumes (`laser-*`), so repeat runs are incremental.
+/// named Docker volumes (`galvomind-*`), so repeat runs are incremental.
 fn ci_linux(quick: bool) -> Result {
-    const IMAGE: &str = "laser-dev";
+    const IMAGE: &str = "galvomind-dev";
     if !have("docker") {
         return Err("Docker is not installed (docs/tooling.md: dev container)".into());
     }
@@ -203,9 +203,9 @@ fn ci_linux(quick: bool) -> Result {
     let mount = format!("type=bind,source={},target=/work", root().display());
     let mut cmd = Command::new("docker");
     cmd.args(["run", "--rm", "--mount", &mount, "-w", "/work"])
-        .args(["-v", "laser-cargo-target:/cargo-target"])
-        .args(["-v", "laser-cargo-registry:/usr/local/cargo/registry"])
-        .args(["-v", "laser-espressif:/home/dev/.espressif"])
+        .args(["-v", "galvomind-cargo-target:/cargo-target"])
+        .args(["-v", "galvomind-cargo-registry:/usr/local/cargo/registry"])
+        .args(["-v", "galvomind-espressif:/home/dev/.espressif"])
         .args([IMAGE, "cargo", "xtask", "ci", "--strict"]);
     if quick {
         cmd.arg("--quick");

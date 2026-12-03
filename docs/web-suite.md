@@ -25,7 +25,7 @@ uses the same rasteriser for its simulated projectors.
 ## LLM assistant
 
 Two ways to have an LLM design shows, both built on the **`show-model` JSON
-Schema** (`laser-mcp schema` prints it):
+Schema** (`galvomind-mcp schema` prints it):
 
 ### 1. In the browser, with your own API key
 
@@ -52,7 +52,7 @@ Schema** (`laser-mcp schema` prints it):
 
 ### 2. From Claude Desktop / Claude Code via MCP
 
-`tools/laser-mcp` is a **stdio MCP server running on your computer** (built
+`tools/galvomind-mcp` is a **stdio MCP server running on your computer** (built
 with `rmcp`), not on the ESP32. It talks to the device REST API using the
 password. Planned tools: `get_status`, `list_presets`, `get_preset`,
 `upsert_preset`, `list_shows`, `upsert_show`, `preview_preset` (renders a PNG

@@ -20,7 +20,7 @@ Windows; the firmware toolchain (ESP-IDF) is much easier on Linux.
 - **Dev container (`.devcontainer/`)**: Debian with stable + nightly Rust,
   `wasm-pack`, `ldproxy`, `espflash` and the ESP-IDF prerequisites. Build
   output, the cargo registry and the ESP-IDF download live in named volumes
-  (`laser-cargo-target`, `laser-cargo-registry`, `laser-espressif`).
+  (`galvomind-cargo-target`, `galvomind-cargo-registry`, `galvomind-espressif`).
 - No `.github/workflows` until the first full release. Then: Linux-only
   GitHub Actions running `cargo xtask ci --strict` in the same image, and
   Windows checks are dropped.
